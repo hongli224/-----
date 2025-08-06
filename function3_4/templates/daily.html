@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻日报</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="daily-header">
+            <h1 id="daily-title">2025年7月30日 新闻日报</h1>
+            <button class="back-button" onclick="window.history.back()">返回</button>
+        </header>
+        
+        <div class="news-container" id="news-container">
+            <!-- 新闻条目将通过JS动态加载 -->
+        </div>
+        
+        <div class="add-news">
+            <button class="add-button" id="add-news-btn">+ 添加新闻链接</button>
+        </div>
+    </div>
+
+
+<!-- 修改现有的模态框 -->
+    <div class="modal" id="add-news-modal">
+        <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+            <span class="close">&times;</span>
+            <h2>添加新闻</h2>
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="manual">手动输入</button>
+                <button class="tab-button" data-tab="ai">AI自动生成</button>
+            </div>
+            
+            <!-- 手动输入表单 -->
+            <form id="manual-form" class="tab-content active">
+                <div class="form-section">
+                    <input type="text" id="manual-title" placeholder="新闻标题" required>
+                    <textarea id="manual-summary" placeholder="新闻摘要" required></textarea>
+                    <textarea id="manual-features" placeholder="主要功能"></textarea>
+                    <input type="url" id="manual-url" placeholder="新闻URL (可选)">
+                </div>
+                
+                <!-- 标签管理区域放在表单上半部分 -->
+                <div class="form-section">
+                    <h4>标签管理</h4>
+                    <div id="manual-tags-container" class="tags-container"></div>
+                    <div class="add-tag-container">
+                        <select id="manual-tag-selector">
+                            <option value="">选择标签...</option>
+                        </select>
+                        <button type="button" onclick="addTagToManualNews()">添加</button>
+                        <input type="text" id="manual-new-tag" placeholder="新标签名称">
+                        <button type="button" onclick="createNewTagForManualNews()">创建</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-button">提交</button>
+            </form>
+            
+            <!-- AI生成表单 -->
+            <form id="ai-form" class="tab-content">
+                <input type="url" id="ai-url" placeholder="输入新闻URL" required>
+                <button type="submit">AI生成</button>
+            </form>
+        </div>
+    </div>
+    <script src="/static/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupAddNewsModal();
+            loadDailyNews(); // 确保也加载新闻
+        });
+    </script>
+</body>
+</html>

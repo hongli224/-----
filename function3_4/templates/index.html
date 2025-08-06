@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日新闻日报</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>每日新闻日报</h1>
+            <p>自动生成您的每日新闻摘要</p>
+        </header>
+        
+        <div class="date-list" id="date-list">
+            <!-- 这里将通过JS动态生成日期列表 -->
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        // 页面加载完成后立即加载日期列表
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDateList();
+        });
+    </script>
+</body>
+</html>
